@@ -1,0 +1,1818 @@
+/* CSS Stylesheet - Digital Portfolio */
+:root {
+    /* Fonts */
+    --font-primary: 'Plus Jakarta Sans', sans-serif;
+    
+    /* ==========================================================================
+       CHẾ ĐỘ TỐI LẠNH (DEEP CYBERPUNK BLUE THEME) - MẶC ĐỊNH
+       ========================================================================== */
+    --bg-main: #0B111E;            /* Màu xanh đêm cực tối, đậm chất an ninh mạng */
+    --bg-header: rgba(11, 17, 30, 0.85);
+    --bg-card: #151F32;            /* Màu xanh nòng súng giúp card nổi bật tinh tế */
+    --bg-card-hover: #1E2D4A;
+    --bg-badge: rgba(0, 242, 254, 0.12);
+    --bg-terminal: #050914;        /* Nền terminal tối sâu chuyên nghiệp */
+    --text-primary: #E2E8F0;       /* Trắng xám lạnh chống mỏi mắt */
+    --text-secondary: #94A3B8;     /* Xám tro cho subtitle */
+    --text-muted: #64748B;
+    --accent-color: #00F2FE;       /* Xanh Cyan Neon phát sáng công nghệ */
+    --accent-glow: rgba(0, 242, 254, 0.35);
+    --border-color: #22314D;       /* Đường viền xanh tối mảnh */
+    --border-hover: rgba(0, 242, 254, 0.6);
+    --avatar-bg: #1E293B;
+    --shadow-md: 0 12px 35px rgba(3, 5, 10, 0.6);
+    --grid-color: rgba(0, 242, 254, 0.015); /* Lưới mạng xanh tọa độ mờ */
+    --transition-speed: 0.3s;
+}
+
+/* ==========================================================================
+   CHẾ ĐỘ SÁNG LẠNH (COOL LIGHT GREY THEME) - ĐỒNG BỘ TINH TẾ
+   ========================================================================== */
+body.light-theme {
+    --bg-main: #F0F4F8;            /* Xám sáng ánh xanh lạnh mát mắt */
+    --bg-header: rgba(240, 244, 248, 0.85);
+    --bg-card: #FFFFFF;            /* Màu nền card trắng tinh khiết */
+    --bg-card-hover: #F8FAFC;
+    --bg-badge: rgba(67, 100, 247, 0.08);
+    --bg-terminal: #E2E8F0;        /* Hộp lệnh xám nhạt đồng điệu */
+    --text-primary: #0F172A;       /* Chữ đen xanh đậm sắc nét */
+    --text-secondary: #475569;     /* Chữ phụ xám mờ */
+    --text-muted: #94A3B8;
+    --accent-color: #4364F7;       /* Royal Blue sang trọng, tương phản cao */
+    --accent-glow: rgba(67, 100, 247, 0.15);
+    --border-color: rgba(67, 100, 247, 0.12); /* Đường viền ánh xanh nhẹ */
+    --border-hover: #4364F7;
+    --avatar-bg: #E2E8F0;
+    --shadow-md: 0 10px 30px rgba(67, 100, 247, 0.06);
+    --grid-color: rgba(67, 100, 247, 0.015);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+    line-height: 1.6;
+    
+    /* Tạo lưới mạng tọa độ công nghệ ẩn dưới nền trang */
+    background-image: 
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: 30px 30px;
+    background-position: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.section-padding {
+    padding: 80px 0;
+}
+
+/* Header & Navbar */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: var(--bg-header);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color var(--transition-speed), border-color var(--transition-speed);
+}
+
+.navbar {
+    height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+    color: var(--text-primary);
+}
+
+.logo svg {
+    color: var(--accent-color);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-link {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color var(--transition-speed);
+    position: relative;
+    padding: 6px 0;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--text-primary);
+}
+
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--accent-color);
+    border-radius: 2px;
+}
+
+/* Theme Toggle Button */
+.theme-btn {
+    background: none;
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-speed);
+}
+
+.theme-btn:hover {
+    color: var(--text-primary);
+    background-color: var(--bg-card-hover);
+    border-color: var(--accent-color);
+}
+
+body.dark-theme .sun-icon { display: block; }
+body.dark-theme .moon-icon { display: none; }
+body.light-theme .sun-icon { display: none; }
+body.light-theme .moon-icon { display: block; }
+
+/* ==========================================
+   GIAO DIỆN HI-TECH ĐỘC QUYỀN ĐÃ ĐƯỢC NÂNG CẤP
+   ========================================== */
+
+/* 1. Nền tối ánh tím kết hợp lưới Cyber Grid */
+body.dark-theme {
+    background-color: #0b0813 !important;
+    background-image: 
+        linear-gradient(rgba(123, 97, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(123, 97, 255, 0.03) 1px, transparent 1px),
+        radial-gradient(at 0% 0%, rgba(123, 97, 255, 0.08) 0px, transparent 55%),
+        radial-gradient(at 100% 100%, rgba(0, 212, 255, 0.05) 0px, transparent 55%) !important;
+    background-size: 30px 30px, 30px 30px, 100% 100%, 100% 100% !important;
+    color: #f8fafc;
+}
+
+/* 2. Hiệu ứng thẻ dự án phát sáng khi Hover */
+body.dark-theme .project-card {
+    background: linear-gradient(145deg, #120e22, #18132e) !important;
+    border: 1px solid rgba(123, 97, 255, 0.1) !important;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1) !important;
+}
+
+body.dark-theme .project-card:hover {
+    transform: translateY(-5px) !important;
+    border-color: rgba(123, 97, 255, 0.5) !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(123, 97, 255, 0.15) !important;
+}
+
+/* Hiệu ứng vệt sáng quét ngang qua thẻ khi hover */
+body.dark-theme .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 50%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(123, 97, 255, 0.08), transparent);
+    transition: 0.6s;
+}
+body.dark-theme .project-card:hover::before {
+    left: 100%;
+}
+
+/* 3. Phong cách cho các Tag Công nghệ nhỏ (Tech Badges) */
+.tech-tags {
+    display: flex;
+    gap: 6px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+.tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+body.dark-theme .tag-tech { background: rgba(123, 97, 255, 0.12); color: #9d85ff; }
+body.dark-theme .tag-core { background: rgba(0, 212, 255, 0.1); color: #38bdf8; }
+
+body.light-theme .tag-tech { background: #f1f5f9; color: #6366f1; }
+body.light-theme .tag-core { background: #ecfeff; color: #0891b2; }
+
+/* 4. Tối ưu phần liên hệ ở cuối trang Summary */
+body.dark-theme .contact-card {
+    background: linear-gradient(145deg, #120e22, #18132e) !important;
+    border: 1px solid rgba(123, 97, 255, 0.15) !important;
+}
+body.dark-theme .contact-item {
+    background: rgba(123, 97, 255, 0.02) !important;
+    border: 1px solid rgba(255, 255, 255, 0.03) !important;
+}
+body.dark-theme .contact-link { color: #9d85ff !important; }
+body.dark-theme .contact-icon-box { background: rgba(123, 97, 255, 0.1) !important; color: #9d85ff !important; }
+body.dark-theme .contact-item:hover { border-color: rgba(123, 97, 255, 0.4) !important; }
+
+/* Hero Section */
+.hero-section {
+    margin-top: 70px;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 48px;
+    align-items: center;
+}
+
+@media (max-width: 968px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+}
+
+.badge {
+    display: inline-block;
+    padding: 6px 14px;
+    background-color: var(--bg-badge);
+    color: var(--accent-color);
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 24px;
+    border: 1px solid var(--border-color);
+}
+
+.hero-left h1 {
+    font-size: 44px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+}
+
+/* Hiệu ứng chữ Neon phát sáng bứt phá */
+.highlight-text {
+    color: var(--accent-color);
+    text-shadow: 0 0 10px var(--accent-glow),
+                 0 0 20px var(--accent-glow);
+    font-weight: 800;
+}
+
+.hero-left h2 {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--accent-color);
+    margin-bottom: 24px;
+}
+
+.hero-desc {
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin-bottom: 36px;
+    max-width: 540px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 16px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: all var(--transition-speed);
+}
+
+/* Nút bấm dải màu Gradient chuyển động */
+.btn-primary {
+    background: linear-gradient(135deg, #0052d4, #4364f7, #6fb1fc);
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(67, 100, 247, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(67, 100, 247, 0.7);
+}
+
+.btn-secondary {
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background-color: var(--bg-card-hover);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   QUY HOẠCH ĐỒNG BỘ CÁC LOẠI Ô NỘI DUNG (CARDS) - Thích ứng theo biến màu mới
+   ========================================================================== */
+.info-card, .profile-card, .project-card, .summary-card, .skill-card, .intro-card-box, .avatar-card-box {
+    background: var(--bg-card) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-color) !important;
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: var(--shadow-md);
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), 
+                border-color 0.3s ease, 
+                background-color var(--transition-speed), 
+                box-shadow var(--transition-speed);
+}
+
+/* Rê chuột đồng nhất cho tất cả các thẻ */
+.info-card:hover, .profile-card:hover, .project-card:hover, .summary-card:hover, .skill-card:hover, .intro-card-box:hover, .avatar-card-box:hover {
+    transform: translateY(-5px);
+    border-color: var(--border-hover) !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Căn chỉnh kích cỡ riêng cho thẻ kĩ năng nhỏ hơn */
+.skill-card {
+    padding: 20px;
+    border-radius: 14px;
+}
+
+.avatar-placeholder {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    position: relative;
+    padding: 4px;
+    border: 3px solid var(--accent-color);
+    box-shadow: 0 0 15px var(--accent-glow);
+    background-color: var(--avatar-bg);
+}
+
+.status-badge {
+    position: absolute;
+    bottom: -2px;
+    right: 50%;
+    transform: translateX(50%);
+    background-color: #10b981;
+    color: #ffffff;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    border: 2px solid var(--bg-card);
+}
+
+.profile-name {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.profile-id {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-bottom: 24px;
+}
+
+/* Hộp lệnh Terminal độc quyền (Tích hợp thông minh biến màu lạnh) */
+.terminal-box {
+    background-color: var(--bg-terminal) !important;
+    border: 1px solid var(--border-color) !important;
+    position: relative;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: left;
+    font-family: monospace;
+    font-size: 13px;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.2);
+}
+
+/* Đèn xanh nhấp nháy hệ thống */
+.terminal-box::before {
+    content: "";
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 8px;
+    height: 8px;
+    background-color: #2ed573;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #2ed573;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+.terminal-line {
+    margin-bottom: 10px;
+}
+
+.terminal-line:last-child {
+    margin-bottom: 0;
+}
+
+.prompt {
+    color: var(--accent-color) !important;
+    margin-right: 8px;
+    font-weight: bold;
+}
+
+.output {
+    color: var(--text-primary);
+}
+
+/* Section Title */
+.section-title {
+    font-size: 28px;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 48px;
+    position: relative;
+    letter-spacing: -0.5px;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 3px;
+    background-color: var(--accent-color);
+    margin: 12px auto 0 auto;
+    border-radius: 2px;
+}
+
+/* Personal Info Cards Content */
+.card-icon {
+    color: var(--accent-color);
+    margin-bottom: 20px;
+}
+
+.info-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.info-list {
+    list-style: none;
+}
+
+.info-list li {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    padding-left: 14px;
+    position: relative;
+}
+
+.info-list li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--accent-color);
+    font-weight: bold;
+}
+
+.check-list {
+    list-style: none;
+}
+
+.check-list li {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    padding-left: 24px;
+    position: relative;
+}
+
+.check-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #10b981;
+    font-weight: bold;
+}
+
+.card-text {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+/* Skill Progress Bars */
+.skill-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.skill-icon-wrap {
+    font-size: 20px;
+}
+
+.skill-info h4 {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.skill-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* Project Cards Content */
+.project-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.project-badge {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    font-size: 10px;
+    font-weight: 700;
+    background-color: var(--bg-badge);
+    color: var(--accent-color);
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+
+.project-icon {
+    color: var(--text-muted);
+    margin-bottom: 24px;
+    transition: color var(--transition-speed);
+}
+
+.project-card:hover .project-icon {
+    color: var(--accent-color);
+}
+
+.project-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.project-card p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 24px;
+    flex-grow: 1;
+}
+
+.project-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: auto;
+    transition: color var(--transition-speed);
+}
+
+.project-link svg {
+    transition: transform var(--transition-speed);
+}
+
+.project-card:hover .project-link {
+    color: var(--accent-color);
+}
+
+.project-card:hover .project-link svg {
+    transform: translate(2px, -2px);
+}
+
+/* Summary Cards Content */
+.summary-icon-wrap {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    background-color: var(--border-color);
+}
+
+.text-blue { color: #3b82f6; }
+.text-purple { color: #8b5cf6; }
+.text-orange { color: #f97316; }
+.text-green { color: #10b981; }
+
+.summary-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.summary-card p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* Contact Section */
+.contact-container {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 48px;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+}
+
+.contact-subtitle {
+    font-size: 15px;
+    color: var(--text-secondary);
+    max-width: 580px;
+    margin: -24px auto 36px auto;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    max-width: 680px;
+    margin: 0 auto 36px auto;
+}
+
+@media (max-width: 640px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.contact-card {
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-primary);
+    transition: all var(--transition-speed);
+}
+
+.contact-card:hover {
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
+}
+
+.contact-icon-box {
+    color: var(--accent-color);
+    margin-bottom: 12px;
+}
+
+.contact-card h4 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.contact-card p {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.contact-footer {
+    font-size: 12px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border-color);
+    padding-top: 24px;
+}
+
+/* Footer Section */
+footer {
+    text-align: center;
+    padding: 32px 0;
+    font-size: 13px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border-color);
+    background-color: var(--bg-main);
+}
+
+/* CSS cho Zig-zag Layout (Trang dự án) */
+.project-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+    margin-bottom: 80px;
+}
+.project-row.reverse {
+    direction: rtl;
+}
+.project-row.reverse .project-text-info {
+    direction: ltr;
+}
+.project-index {
+    font-size: 2rem;
+    font-weight: 800;
+    opacity: 0.2;
+    font-family: monospace;
+}
+
+/* CSS cho Trục tiến trình (Trang tổng kết) */
+.summary-flow {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+}
+.flow-step {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 40px;
+    position: relative;
+}
+.step-number {
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--accent-color);
+    opacity: 0.3;
+    line-height: 1;
+    font-family: monospace;
+}
+
+/* ==========================================================================
+   BỘ ĐIỀU CHỈNH LAYOUT SONG SONG 2 BÊN VÀ THANH KỸ NĂNG % CSS THUẦN
+   ========================================================================== */
+
+/* Khung bọc chính trang chủ */
+.fix-desktop-split {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    margin-top: 100px;
+    margin-bottom: 50px;
+    padding: 0 20px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* ÉP BUỘC CHIA 2 BÊN TRÊN MÀN HÌNH MÁY TÍNH */
+@media (min-width: 992px) {
+    .fix-desktop-split {
+        display: grid !important;
+        grid-template-columns: 42% 55% !important; /* Bên trái ảnh + chào chiếm 42%, bên phải chiếm 55% */
+        gap: 3% !important;
+        align-items: start;
+    }
+    
+    /* Ghim cố định cột trái khi cuộn xem thông tin bên phải */
+    .left-side-wrapper {
+        position: sticky;
+        top: 100px;
+    }
+}
+
+/* Định dạng cột trái */
+.left-side-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.intro-card-box {
+    padding: 32px;
+}
+
+.avatar-card-box {
+    padding: 40px 30px;
+    text-align: center;
+}
+
+/* Phóng to container chứa avatar vòng tròn bên trái */
+.avatar-container-large {
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 20px auto;
+    position: relative;
+}
+
+/* Định dạng cột phải */
+.right-side-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.block-title-heading {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    position: relative;
+}
+.block-title-heading::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 3px;
+    background-color: var(--accent-color);
+    margin-top: 8px;
+    border-radius: 2px;
+}
+
+.inner-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.full-width-card {
+    grid-column: 1 / -1;
+}
+
+/* SỬA HOÀN HẢO THEO BIẾN MÀU THEME CHO THANH % TIẾN TRÌNH KỸ NĂNG */
+.fallback-progress-track {
+    background-color: var(--border-color); /* Đồng bộ đổi màu track xám nền sáng / xanh tối nền tối */
+    height: 10px;
+    border-radius: 20px;
+    position: relative;
+    width: 100%;
+    margin-top: 25px;
+}
+
+.fallback-progress-fill {
+    /* Sử dụng biến màu nhấn của từng theme để tạo gradient đồng bộ */
+    background: linear-gradient(90deg, #4364f7, var(--accent-color)) !important; 
+    height: 100%;
+    border-radius: 20px;
+    box-shadow: 0 0 10px var(--accent-glow);
+}
+
+.fallback-progress-text {
+    position: absolute;
+    right: 0;
+    top: -22px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent-color);
+}
+/* KHUNG CHỨA LƯỚI DỰ ÁN CỐ ĐỊNH 3 CỘT */
+.card-grid-3 {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important; /* Tạo đúng 3 cột bằng nhau */
+    gap: 24px !important; /* Khoảng cách giữa các ô */
+    width: 100% !important;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* THIẾT KẾ ĐỒNG BỘ CHO MỖI Ô DỰ ÁN CARD */
+.project-card {
+    background-color: var(--card-bg, #1a2333);
+    border: 1px solid var(--border-color, rgba(255,255,255,0.08));
+    border-radius: 12px;
+    padding: 28px 24px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* ĐỊNH DẠNG ICON VÀ BADGE BÊN TRỒNG CARD */
+.project-icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+    display: inline-block;
+}
+
+.project-badge {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: var(--badge-bg, rgba(0, 212, 255, 0.1));
+    color: var(--accent-color, #00d4ff);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* LINK XEM CHI TIẾT */
+.project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 16px;
+    color: var(--accent-color, #00d4ff);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.project-link:hover {
+    text-decoration: underline;
+}
+
+/* --- TỰ ĐỘNG THU NHỎ TRÊN CÁC MÀN HÌNH ĐIỆN THOẠI --- */
+@media (max-width: 992px) {
+    .card-grid-3 {
+        grid-template-columns: repeat(2, 1fr) !important; /* Xuống máy tính bảng hiện 2 cột */
+    }
+}
+
+@media (max-width: 600px) {
+    .card-grid-3 {
+        grid-template-columns: 1fr !important; /* Xuống điện thoại dọc hiện 1 cột */
+    }
+}
+/* ========================================== */
+/* LAYOUT PHẦN KẾT NỐI VỚI TÔI (CONTACT) */
+.contact-section {
+    margin-top: 60px;
+    margin-bottom: 40px;
+    padding: 0 10px;
+}
+
+/* Khung lớn bọc bên ngoài */
+.contact-card {
+    background: linear-gradient(145deg, #111a2e, #0a1120);
+    border: 1px solid rgba(0, 212, 255, 0.15);
+    border-radius: 20px;
+    padding: 48px 32px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), 
+                0 0 25px rgba(0, 212, 255, 0.03);
+}
+
+.contact-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+}
+
+.contact-subtitle {
+    color: var(--text-secondary, #94a3b8);
+    max-width: 600px;
+    margin: 0 auto 40px auto;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Khung lưới chia 2 cột Email & Facebook */
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+/* Từng ô nhỏ bên trong */
+.contact-item {
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-item:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0, 212, 255, 0.3);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* Vùng chứa Icon */
+.contact-icon-box {
+    color: #00d4ff;
+    background: rgba(0, 212, 255, 0.1);
+    padding: 16px;
+    border-radius: 50%;
+    margin-bottom: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.contact-item h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+/* Định dạng đường link */
+.contact-link {
+    color: var(--text-secondary, #94a3b8);
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.2s ease;
+    word-break: break-all;
+}
+
+.contact-item:hover .contact-link {
+    color: #00d4ff;
+    text-decoration: underline;
+}
+
+/* Dòng chữ học phần nhỏ dưới cùng */
+.contact-footer-note {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    color: var(--text-secondary, #64748b);
+    font-size: 14px;
+}
+
+/* RESPONSIVE: Tự động xếp chồng 1 cột khi xem trên điện thoại */
+@media (max-width: 640px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    .contact-card {
+        padding: 32px 16px;
+    }
+}
+
+
+.roadmap-timeline {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 0;
+}
+
+/* Đường trục dọc Neon trung tâm */
+.roadmap-timeline::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    background: linear-gradient(to bottom, #7b61ff, #00d4ff, #7b61ff);
+    top: 0; 
+    bottom: 0;
+    left: 50%;
+    margin-left: -2px;
+    box-shadow: 0 0 10px rgba(123, 97, 255, 0.3);
+    z-index: 1 !important; /* Đảm bảo vạch trục luôn nằm dưới nút số */
+}
+
+/* Container của từng cột mốc */
+.roadmap-item {
+    padding: 10px 60px !important; /* Tạo không gian trống vừa vặn hai bên trục dọc */
+    position: relative;
+    background-color: transparent;
+    width: 50%;
+    box-sizing: border-box !important;
+    z-index: 10 !important;
+}
+
+/* Định vị Trái / Phải đan xen */
+.roadmap-item.left { left: 0; text-align: right; }
+.roadmap-item.right { left: 50%; text-align: left; }
+
+/* ==========================================
+   TINH CHỈNH NÚT SỐ KẾT NỐI (ÉP NẰM TRÊN VẠCH XANH & CHỐNG MÉO SỐ)
+   ========================================== */
+.roadmap-dot {
+    box-sizing: border-box !important; /* Đảm bảo tính chuẩn xác kích thước 38x38 bao gồm cả border */
+    position: absolute;
+    width: 38px !important; 
+    height: 38px !important;
+    min-width: 38px !important;       /* Ép cứng không cho móp méo trên mọi trình duyệt */
+    min-height: 38px !important;      /* Ép cứng không cho móp méo trên mọi trình duyệt */
+    top: 24px;                        /* Khớp chuẩn tâm hàng đầu tiên của tiêu đề h3 */
+    background: #050816 !important;   /* Sử dụng đúng mã màu nền tối của web để che sạch vạch dọc phía sau */
+    border: 3px solid #00d4ff !important;
+    border-radius: 50% !important;
+    z-index: 9999 !important;         /* ĐẨY LÊN CAO NHẤT: Bắt buộc đè lên trên vạch xanh trục dọc */
+    
+    /* Cơ chế Flexbox tối cao để căn giữa chữ số tuyệt đối */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;        /* Cấm co rút layout */
+    
+    box-shadow: 0 0 12px rgba(0, 212, 255, 0.6);
+    transition: all 0.3s ease;
+}
+
+/* ĐỊNH VỊ CHUẨN XÁC: Đẩy ô số khớp chuẩn vào giữa trục dọc trung tâm */
+.roadmap-item.left .roadmap-dot { 
+    right: -19px;                    /* Bằng chính xác 1/2 kích thước width (38px / 2) */
+    left: auto !important;
+    transform: none !important;
+}
+
+.roadmap-item.right .roadmap-dot { 
+    left: -19px;                     /* Bằng chính xác 1/2 kích thước width (38px / 2) */
+    right: auto !important;
+    transform: none !important;
+    border-color: #7b61ff !important; 
+    box-shadow: 0 0 12px rgba(123, 97, 255, 0.6); 
+}
+
+/* Định dạng chữ số bên trong nút - Không cho phép bẻ dòng dọc chữ */
+.roadmap-dot span {
+    font-size: 13px !important;            
+    font-weight: 800 !important;
+    color: #ffffff !important;  
+    z-index: 10000 !important;        /* Luôn hiển thị trên cùng lớp nền ô tròn */
+    
+    /* Triệt tiêu lỗi nhảy chữ hoặc đảo hướng chữ */
+    display: block !important;
+    line-height: 1 !important;        /* Khóa cứng chiều cao dòng bằng chiều cao chữ */
+    padding: 0 !important;
+    margin: 0 !important;
+    white-space: nowrap !important;   /* Tuyệt đối cấm ngắt dòng chữ số */
+    writing-mode: horizontal-tb !important; /* Ép hiển thị theo hàng ngang chuẩn */
+}
+
+/* ==========================================
+   ĐỒNG BỘ NÚT SỐ KHI BẬT LIGHT THEME (NỀN BE)
+   ========================================== */
+body.light-theme .roadmap-dot {
+    background: #fdfbf7 !important; /* Đổi nền nút trùng với màu be sáng */
+    border-color: #7b61ff !important;
+    box-shadow: 0 0 10px rgba(123, 97, 255, 0.25) !important;
+}
+
+body.light-theme .roadmap-dot span {
+    color: #7b61ff !important;     /* Chuyển chữ số sang màu tím đậm sắc nét */
+}
+
+/* Tinh chỉnh responsive cho Mobile hoản hảo */
+@media screen and (max-width: 768px) {
+    .roadmap-timeline::after {
+        left: 30px !important;        /* Đẩy vạch dọc về sát bên trái */
+        margin-left: 0 !important;
+    }
+    .roadmap-item {
+        width: 100% !important;
+        padding-left: 65px !important; /* Tạo khoảng trống bên trái cho ô số */
+        padding-right: 15px !important;
+    }
+    .roadmap-item.left, .roadmap-item.right {
+        left: 0 !important;
+        text-align: left !important;
+    }
+    .roadmap-dot { 
+        left: 11px !important;        /* Căn chuẩn vị trí đè lên vạch dọc trên mobile (30px - (38px/2)) */
+        right: auto !important; 
+        top: 24px;
+    }
+}
+
+/* Khối nội dung thẻ (Mặc định cho Dark Theme + Tích hợp hiệu ứng phát sáng khi Hover) */
+.roadmap-item .timeline-card,
+.roadmap-item .roadmap-card,
+.roadmap-item [class*="-card"],
+.roadmap-item .roadmap-content {
+    background: linear-gradient(145deg, #120e22, #18132e) !important;
+    border: 1px solid rgba(123, 97, 255, 0.15) !important;
+    border-radius: 12px;
+    padding: 24px;
+    text-align: left !important; 
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* Hiệu ứng Glow phát sáng Neon chất chơi bứt phá */
+.roadmap-item:hover .timeline-card,
+.roadmap-item:hover .roadmap-card,
+.roadmap-item:hover [class*="-card"],
+.roadmap-item:hover .roadmap-content {
+    transform: translateY(-5px);
+    border-color: #00d4ff !important;
+    box-shadow: 0 0 25px rgba(0, 212, 255, 0.25), 0 15px 30px rgba(0,0,0,0.6) !important;
+}
+.roadmap-item.right:hover .timeline-card,
+.roadmap-item.right:hover .roadmap-card,
+.roadmap-item.right:hover [class*="-card"],
+.roadmap-item.right:hover .roadmap-content {
+    border-color: #7b61ff !important;
+    box-shadow: 0 0 25px rgba(123, 97, 255, 0.25), 0 15px 30px rgba(0,0,0,0.6) !important;
+}
+
+/* Định dạng text ở chế độ tối */
+.roadmap-item h3, .roadmap-content h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+    font-weight: 700;
+    color: #00d4ff !important;
+}
+.roadmap-item.right h3, .roadmap-item.right .roadmap-content h3 {
+    color: #9d85ff !important;
+}
+.roadmap-item p, .roadmap-content p {
+    font-size: 14px;
+    color: #cbd5e1 !important;
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+.roadmap-item .stage-title { color: #00d4ff; }
+
+/* Dòng chữ nhỏ phân cấp dự án (Meta data) */
+.roadmap-meta {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #00d4ff;
+    margin-bottom: 8px;
+}
+.roadmap-item.right .roadmap-meta { color: #9d85ff; }
+
+/* Căn chỉnh lại cụm tag cho hợp hướng text */
+.roadmap-item.left .tech-tags { display: flex; justify-content: flex-end; }
+.roadmap-item.right .tech-tags { display: flex; justify-content: flex-start; }
+.roadmap-timeline .tech-tags { margin-bottom: 20px; }
+
+
+/* CẤU TRÚC HỆ THỐNG NÚT BẤM KÉP CHUYÊN NGHIỆP (PROJECT ACTIONS) */
+.project-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 16px;
+}
+.roadmap-item.left .project-actions { justify-content: flex-end; }
+.roadmap-item.right .project-actions { justify-content: flex-start; }
+
+.btn-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+/* Nút chính gradient mở liên kết */
+.btn-main {
+    background: linear-gradient(135deg, #7b61ff, #00d4ff);
+    color: #fff !important;
+    padding: 10px 20px;
+    box-shadow: 0 4px 15px rgba(123, 97, 255, 0.2);
+}
+.btn-main:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 212, 255, 0.4);
+    opacity: 0.95;
+}
+
+/* Nút phụ chứa icon thư mục tài nguyên */
+.btn-sub {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #cbd5e1 !important;
+    width: 38px; height: 38px;
+    padding: 0;
+}
+.btn-sub:hover {
+    background: rgba(123, 97, 255, 0.15);
+    border-color: #7b61ff;
+    color: #00d4ff !important;
+    transform: translateY(-2px);
+}
+
+
+/* ==========================================
+   HỖ TRỢ HIỂN THỊ TRÊN ĐIỆN THOẠI (RESPONSIVE)
+   ========================================== */
+@media screen and (max-width: 768px) {
+    .roadmap-timeline::after { left: 31px; }
+    .roadmap-item { width: 100%; padding-left: 70px; padding-right: 20px; text-align: left !important; }
+    .roadmap-item.left { left: 0; }
+    .roadmap-item.right { left: 0; }
+    .roadmap-dot { left: 13px !important; right: auto; }
+    .roadmap-item.left .tech-tags, 
+    .roadmap-item.left .project-actions { justify-content: flex-start; }
+}
+
+
+/* ==========================================
+   XỬ LÝ ĐỘT PHÁ CHO CHẾ ĐỘ NỀN TRẮNG (LIGHT THEME)
+   ========================================== */
+body.light-theme .roadmap-item .timeline-card,
+body.light-theme .roadmap-item .roadmap-card,
+body.light-theme .roadmap-item [class*="-card"],
+body.light-theme .roadmap-item .roadmap-content {
+    background: #fdfbf7 !important; /* Đổi toàn bộ các dạng card sang màu be nhẹ nhàng sang trọng */
+    border: 1px solid #eadecc !important; /* Viền mờ màu be đồng bộ */
+    box-shadow: 0 10px 25px rgba(218, 203, 177, 0.25) !important; /* Đổ bóng màu ấm áp */
+}
+
+/* Ép lại chữ màu tối đậm để nổi bật hoàn hảo trên nền be */
+body.light-theme .roadmap-item h3,
+body.light-theme .roadmap-item p,
+body.light-theme .roadmap-item span,
+body.light-theme .roadmap-item .stage-title,
+body.light-theme .roadmap-content h3,
+body.light-theme .roadmap-content p {
+    color: #1e1b4b !important; /* Màu xanh chàm sẫm cực kỳ sắc nét */
+}
+
+/* Giữ nguyên độ tương phản dễ đọc cho các đoạn mô tả */
+body.light-theme .roadmap-item p,
+body.light-theme .roadmap-content p {
+    color: #475569 !important; /* Màu xám than thanh lịch */
+}
+
+/* Đổi màu chữ của phân cấp dự án sang màu tím đậm tinh tế ở nền sáng */
+body.light-theme .roadmap-meta {
+    color: #7b61ff !important; 
+}
+
+/* Tinh chỉnh nút số kết nối trên trục dọc khi ở nền sáng */
+body.light-theme .roadmap-dot {
+    background: #fdfbf7 !important;
+    border-color: #7b61ff !important;
+    box-shadow: 0 0 10px rgba(123, 97, 255, 0.2) !important;
+}
+body.light-theme .roadmap-dot span {
+    color: #7b61ff !important;
+}
+
+/* Chỉnh lại các tag kỹ thuật sang màu nổi bật khi ở nền be */
+body.light-theme .roadmap-item .tag,
+body.light-theme .roadmap-item span[class*="tag"],
+body.light-theme .roadmap-timeline .tag {
+    background: rgba(123, 97, 255, 0.1) !important;
+    color: #5033e1 !important;
+    border: 1px solid rgba(123, 97, 255, 0.2) !important;
+}
+
+/* Đồng bộ nút bấm phụ (Icon thư mục) khi ở nền sáng */
+body.light-theme .btn-sub {
+    background: #ffffff;
+    border-color: rgba(0, 0, 0, 0.08);
+    color: #475569 !important;
+}
+body.light-theme .btn-sub:hover {
+    background: rgba(123, 97, 255, 0.05);
+    border-color: #7b61ff;
+    color: #7b61ff !important;
+}
+
+/* Chỉnh lại các tag kỹ thuật (FILE SYSTEM, DATA STRUCTURE) sang màu nổi bật khi ở nền sáng */
+body.light-theme .roadmap-timeline .tag,
+body.light-theme .roadmap-timeline span[class*="tag"] {
+    background: rgba(123, 97, 255, 0.1) !important;
+    color: #5033e1 !important;
+    border: 1px solid rgba(123, 97, 255, 0.2) !important;
+}
+
+/* ==========================================
+   GIAO DIỆN TỔNG KẾT DASHBOARD (ĐỒNG BỘ LIGHT/DARK MODE)
+   ========================================== */
+.summary-layout {
+    max-width: 1050px;
+    margin: 40px auto 80px auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.summary-hero {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.summary-hero .subtitle {
+    color: var(--text-secondary, #94a3b8);
+    max-width: 600px;
+    margin: 16px auto 32px auto;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Khối số liệu Metrics */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 600px;
+    margin: 0 auto 24px auto;
+}
+
+.metric-card {
+    background: rgba(123, 97, 255, 0.06);
+    border: 1px solid rgba(123, 97, 255, 0.2);
+    padding: 20px 16px;
+    border-radius: 12px;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+/* Tinh chỉnh viền card metrics ở chế độ sáng để nhìn rõ hơn */
+.light-theme .metric-card {
+    background: rgba(123, 97, 255, 0.04);
+    border-color: rgba(123, 97, 255, 0.25);
+}
+
+.metric-card:hover {
+    transform: translateY(-3px);
+    background: rgba(0, 212, 255, 0.08);
+    border-color: rgba(0, 212, 255, 0.4);
+}
+
+.metric-num {
+    font-size: 26px;
+    font-weight: 800;
+    color: #00d4ff;
+    margin-bottom: 6px;
+}
+
+.metric-label {
+    font-size: 12px;
+    color: var(--text-secondary, #64748b);
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* Grid Dashboard 2 cột */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+/* Thẻ Dashboard chung - Đã đồng bộ màu nền dựa theo biến hệ thống của bạn */
+.dashboard-card {
+    background: var(--card-bg, linear-gradient(145deg, #0f0c1b, #15102a));
+    border: 1px solid var(--border-color, rgba(255, 255, 255, 0.05));
+    border-radius: 16px;
+    padding: 32px;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+/* Ép màu nền sáng/tối chuẩn nếu biến hệ thống --card-bg chưa nhận diện đúng */
+.dark-theme .dashboard-card {
+    background: linear-gradient(145deg, #0f0c1b, #15102a);
+    border-color: rgba(255, 255, 255, 0.04);
+}
+.light-theme .dashboard-card {
+    background: #ffffff;
+    border-color: rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+.dashboard-card:hover {
+    border-color: rgba(123, 97, 255, 0.4);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+.dark-theme .dashboard-card:hover {
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.card-header-icon {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.card-header-icon svg {
+    color: #00d4ff;
+    flex-shrink: 0;
+}
+
+.card-skills .card-header-icon svg {
+    color: #7b61ff;
+}
+
+.card-vision .card-header-icon svg {
+    color: #10b981;
+}
+
+.dashboard-card h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+    color: var(--text-primary, #fff);
+}
+
+.dashboard-card p {
+    font-size: 14.5px;
+    color: var(--text-secondary, #94a3b8);
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+/* List gạch đầu dòng custom */
+.summary-list {
+    list-style: none;
+    padding: 0; margin: 0;
+}
+
+.summary-list li {
+    font-size: 14px;
+    color: var(--text-primary, #cbd5e1);
+    margin-bottom: 12px;
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.5;
+}
+
+.summary-list li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 7px;
+    width: 6px; height: 6px;
+    background: #00d4ff;
+    border-radius: 50%;
+}
+
+.card-skills .summary-list li::before {
+    background: #7b61ff;
+}
+
+/* Thẻ Vision Full Width */
+.card-vision {
+    margin-top: 24px;
+}
+.dark-theme .card-vision {
+    background: linear-gradient(145deg, #0f0c1b, #0c1a1e);
+}
+.light-theme .card-vision {
+    background: #ffffff;
+}
+
+/* Khối liên hệ Glassmorphism nâng cấp thích ứng */
+.contact-dashboard {
+    margin-top: 48px;
+    background: rgba(20, 16, 38, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(123, 97, 255, 0.1);
+    border-radius: 20px;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.light-theme .contact-dashboard {
+    background: rgba(245, 247, 255, 0.7);
+    border-color: rgba(123, 97, 255, 0.15);
+}
+
+.contact-dashboard h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text-primary, #fff);
+}
+
+.contact-dashboard p {
+    color: var(--text-secondary, #778dab);
+    font-size: 14.5px;
+    margin-bottom: 32px;
+}
+
+/* Grid liên hệ */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    max-width: 760px;
+    margin: 0 auto 32px auto;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 16px 24px;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: all 0.3s;
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.light-theme .contact-item {
+    background: #ffffff;
+    border-color: rgba(0, 0, 0, 0.06);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+}
+
+.contact-item:hover {
+    background: rgba(123, 97, 255, 0.08);
+    border-color: rgba(123, 97, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+.contact-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.contact-icon.email { background: rgba(0, 212, 255, 0.1); color: #00d4ff; }
+.contact-icon.facebook { background: rgba(123, 97, 255, 0.1); color: #7b61ff; }
+
+.contact-text {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    min-width: 0;
+}
+
+.contact-text span {
+    font-size: 11px;
+    color: var(--text-secondary, #64748b);
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.contact-text strong {
+    font-size: 14px;
+    color: var(--text-primary, #fff);
+    margin-top: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.course-footer-note {
+    font-size: 13px;
+    color: var(--text-secondary, #475569);
+    border-top: 1px solid var(--border-color, rgba(255, 255, 255, 0.05));
+    padding-top: 20px;
+}
+
+/* Tương thích Mobile */
+@media (max-width: 768px) {
+    .dashboard-grid, .contact-grid {
+        grid-template-columns: 1fr;
+    }
+    .metrics-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+    }
+    .metric-num { font-size: 20px; }
+    .contact-item { padding: 16px; }
+}
+/* Tối ưu thẻ liên kết cho Logo */
+.logo-link {
+    text-decoration: none; /* Xóa bỏ gạch chân mặc định */
+    color: inherit;        /* Giữ nguyên màu sắc chữ hệ thống */
+    display: inline-block;
+}
+
+.logo-link:hover .logo svg {
+    transform: rotateY(180deg) scale(1.05); /* Hiệu ứng xoay khối 3D nhẹ khi di chuột cực chất */
+}
+
+.logo-link .logo svg {
+    transition: transform 0.5s ease;
+    transform-style: preserve-3d;
+}
+/* Hiệu ứng trượt hiện hình động cho Card */
+.roadmap-item, .project-card, .metric-card {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: revealOnScroll 0.8s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+}
+
+/* Phân rã thời gian xuất hiện để tạo hiệu ứng gợn sóng (Staggered) */
+.roadmap-item:nth-child(2) { animation-delay: 0.1s; }
+.roadmap-item:nth-child(3) { animation-delay: 0.2s; }
+.roadmap-item:nth-child(4) { animation-delay: 0.3s; }
+
+@keyframes revealOnScroll {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.progress-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    width: 100%;
+    height: 4px;
+    background: transparent;
+}
+.progress-bar {
+    height: 4px;
+    background: linear-gradient(to right, #7b61ff, #00d4ff);
+    width: 0%;
+}
+/* Hiệu ứng phát sáng Neon cho Card */
+.roadmap-item:hover .roadmap-content {
+    border-color: #00d4ff !important;
+    box-shadow: 0 0 25px rgba(0, 212, 255, 0.2), 
+                0 15px 30px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* ==========================================================================
+   CẤU HÌNH HIỂN THỊ ẢNH CHÂN DUNG TRANG CHỦ
+   ========================================================================== */
+.avatar-placeholder.image-mode {
+    background: transparent !important; /* Xóa bỏ màu nền xám mặc định */
+    border: 3px solid #00d4ff;         /* Thêm viền Neon xanh phát sáng đồng bộ */
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+    position: relative;
+    overflow: visible;                 /* Để không bị che mất badge ONLINE */
+    display: block;
+    width: 120px;                      /* Khớp theo kích thước khung avatar cũ */
+    height: 120px;
+    border-radius: 50%;
+    margin: 0 auto;
+}
+
+.profile-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;                 /* Ép ảnh tự cắt chuẩn tỷ lệ 1:1 không bị bóp bẹt */
+    border-radius: 50%;                /* Bo tròn xoe ảnh chân dung */
+    display: block;
+    transition: all 0.3s ease;
+}
+
+/* Hiệu ứng tương tác đổi màu Neon khi di chuột vào khối avatar */
+.avatar-card-box:hover .avatar-placeholder.image-mode {
+    border-color: #7b61ff;
+    box-shadow: 0 0 25px rgba(123, 97, 255, 0.5);
+}
+
+.avatar-card-box:hover .profile-avatar-img {
+    transform: scale(1.03);            /* Phóng to nhẹ ảnh chân dung cực mượt */
+}

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Portfolio | Nguyễn Hữu Tâm</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+    <div class="progress-container">
+        <div class="progress-bar" id="myBar"></div>
+    </div>
+    <header>
+        <div class="navbar container">
+            <a href="index.html" class="logo-link">
+                <div class="logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="#00d4ff" opacity="0.85"/>
+                        <path d="M2 7V17L12 22V12L2 7Z" fill="#7b61ff" opacity="0.9"/>
+                        <path d="M12 12V22L22 17V7L12 12Z" fill="#5033e1"/>
+                        <path d="M12 22V12M2 7L12 12M22 7L12 12" stroke="#ffffff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.4"/>
+                    </svg>
+                    <span>DIGITAL PORTFOLIO</span>
+                </div>
+            </a>
+            <nav>
+                <a href="index.html" class="nav-link active">Giới thiệu</a>
+                <a href="projects.html" class="nav-link">Dự án</a>
+                <a href="summary.html" class="nav-link">Tổng kết</a>
+                <button id="theme-toggle" aria-label="Toggle Theme" class="theme-btn">
+                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.22" x2="5.64" y2="17.78"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container fix-desktop-split">
+        
+        <!-- CỘT BÊN TRÁI: THÔNG TIN AVATAR & GIỚI THIỆU NHANH -->
+        <div class="left-side-wrapper">
+            
+            <section class="avatar-card-box">
+                <div class="avatar-container-large">
+                    <!-- Đã chuyển đổi sang chế độ hiển thị thẻ Ảnh thực tế kèm hiệu ứng lớp viền ngoài -->
+                    <div class="avatar-placeholder image-mode">
+                        <img src="avatar.jpg" alt="Ảnh chân dung Nguyễn Hữu Tâm" class="profile-avatar-img">
+                        <span class="status-badge">ONLINE</span>
+                    </div>
+                </div>
+                <h3 class="profile-name">Nguyễn Hữu Tâm</h3>
+                <p class="profile-id">MSSV: 25020359</p>
+                
+                <div class="terminal-box">
+                    <div class="terminal-line">
+                        <span class="prompt">&gt; whoami</span>
+                        <span class="output">Sinh viên CNTT</span>
+                    </div>
+                    <div class="terminal-line">
+                        <span class="prompt">&gt; focus</span>
+                        <span class="output">Web • AI • Software Engineering</span>
+                    </div>
+                    <div class="terminal-line">
+                        <span class="prompt">&gt; status</span>
+                        <span class="output">Learning & Building</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="intro-card-box">
+                <span class="badge">PORTFOLIO HỌC TẬP</span>
+                <h1>Xin chào, mình là <span class="highlight-text">Hữu Tâm</span></h1>
+                <h2>Sinh viên ngành Công nghệ Thông tin</h2>
+                <p class="hero-desc">
+                    Portfolio này được thiết kế như một không gian lưu trữ và chứng minh năng lực số, tổng hợp toàn bộ các sản phẩm thực hành, tư duy giải quyết vấn đề và kỹ năng chuyên môn tôi đã tích lũy trong suốt học phần Nhập môn Công nghệ số & Ứng dụng AI.
+                </p>
+                <div class="hero-actions">
+                    <a href="projects.html" class="btn btn-primary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                        Xem dự án
+                    </a>
+                    <a href="summary.html" class="btn btn-secondary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        Xem tổng kết
+                    </a>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- CỘT BÊN PHẢI: CHI TIẾT HỒ SƠ & BẢNG KỸ NĂNG -->
+        <div class="right-side-wrapper">
+            
+            <section class="section-right-block">
+                <h2 class="block-title-heading">Thông Tin Bản Thân</h2>
+                <div class="inner-cards-grid">
+                    <div class="info-card">
+                        <div class="card-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                        </div>
+                        <h3>Hồ Sơ Cá Nhân</h3>
+                        <ul class="info-list">
+                            <li><strong>Họ tên:</strong> Nguyễn Hữu Tâm</li>
+                            <li><strong>Ngành học:</strong> Công nghệ Thông tin</li>
+                            <li><strong>Sở thích:</strong> Lập trình, Bóng đá, Công nghệ</li>
+                            <li><strong>Định hướng:</strong> Kỹ sư phần mềm</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="card-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+                        </div>
+                        <h3>Mục Tiêu Portfolio</h3>
+                        <ul class="check-list">
+                            <li>Số hóa và trực quan hóa các năng lực công nghệ cốt lõi thông qua sản phẩm thực tế</li>
+                            <li>Xây dựng hệ thống quản lý tri thức cá nhân khoa học, thiết lập nền tảng cho việc tự học lâu dài</li>
+                            <li>Kết nối, chia sẻ giải pháp và tiếp thu phản hồi từ cộng đồng cũng như các chuyên gia</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card full-width-card">
+                        <div class="card-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                        </div>
+                        <h3>Định Hướng Phát Triển</h3>
+                        <p class="card-text">
+                            Tập trung xây dựng bệ phóng kỹ thuật vững chắc về cấu trúc dữ liệu và tư duy lập trình hệ thống. Đồng thời, tôi định hướng đi sâu nghiên cứu cơ chế bảo mật chuyên sâu, giải pháp mật mã trong An ninh mạng và tối ưu hóa việc ứng dụng AI để tự động hóa quy trình giám sát, phòng thủ phòng ngừa rủi ro số.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section-right-block">
+                <h2 class="block-title-heading">Kỹ Năng Đạt Được</h2>
+                <div class="inner-cards-grid">
+                    
+                    <div class="skill-card">
+                        <div class="skill-header">
+                            <span class="skill-icon-wrap">💻</span>
+                            <div class="skill-info">
+                                <h4>Tin học văn phòng</h4>
+                                <span class="skill-sub">Sử dụng thực tế</span>
+                            </div>
+                        </div>
+                        <div class="fallback-progress-track">
+                            <div class="fallback-progress-fill" style="width: 90%;"></div>
+                            <span class="fallback-progress-text">90%</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-header">
+                            <span class="skill-icon-wrap">🔍</span>
+                            <div class="skill-info">
+                                <h4>Tìm kiếm thông tin</h4>
+                                <span class="skill-sub">Mức độ thông thạo</span>
+                            </div>
+                        </div>
+                        <div class="fallback-progress-track">
+                            <div class="fallback-progress-fill" style="width: 85%;"></div>
+                            <span class="fallback-progress-text">85%</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-header">
+                            <span class="skill-icon-wrap">🧠</span>
+                            <div class="skill-info">
+                                <h4>Trí tuệ nhân tạo (AI)</h4>
+                                <span class="skill-sub">Ứng dụng công cụ AI</span>
+                            </div>
+                        </div>
+                        <div class="fallback-progress-track">
+                            <div class="fallback-progress-fill" style="width: 80%;"></div>
+                            <span class="fallback-progress-text">80%</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-header">
+                            <span class="skill-icon-wrap">👥</span>
+                            <div class="skill-info">
+                                <h4>Làm việc nhóm</h4>
+                                <span class="skill-sub">Phối hợp dự án</span>
+                            </div>
+                        </div>
+                        <div class="fallback-progress-track">
+                            <div class="fallback-progress-fill" style="width: 85%;"></div>
+                            <span class="fallback-progress-text">85%</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-header">
+                            <span class="skill-icon-wrap">📊</span>
+                            <div class="skill-info">
+                                <h4>Thuyết trình & Báo cáo</h4>
+                                <span class="skill-sub">Mức độ tự tin</span>
+                            </div>
+                        </div>
+                        <div class="fallback-progress-track">
+                            <div class="fallback-progress-fill" style="width: 75%;"></div>
+                            <span class="fallback-progress-text">75%</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-header">
+                            <span class="skill-icon-wrap">🎨</span>
+                            <div class="skill-info">
+                                <h4>Thiết kế nội dung số</h4>
+                                <span class="skill-sub">Canva, Figma, Video</span>
+                            </div>
+                        </div>
+                        <div class="fallback-progress-track">
+                            <div class="fallback-progress-fill" style="width: 80%;"></div>
+                            <span class="fallback-progress-text">80%</span>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <footer>
+        <p>&copy; Digital Portfolio | TamNguyen's Portfolio</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+    window.onscroll = function() { myFunction() };
+    function myFunction() {
+        var winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+        var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        var scrolled = (winScroll / height) * 100;
+        document.getElementById("myBar").style.width = scrolled + "%";
+    }
+    </script>
+</body>
+</html>

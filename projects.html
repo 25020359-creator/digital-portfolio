@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lộ Trình Phát Triển | Nguyễn Hữu Tâm</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+    <div class="progress-container">
+        <div class="progress-bar" id="myBar"></div>
+    </div>
+
+    <header>
+        <div class="navbar container">
+            <a href="index.html" class="logo-link">
+                <div class="logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="#00d4ff" opacity="0.85"/>
+                        <path d="M2 7V17L12 22V12L2 7Z" fill="#7b61ff" opacity="0.9"/>
+                        <path d="M12 12V22L22 17V7L12 12Z" fill="#5033e1"/>
+                        <path d="M12 22V12M2 7L12 12M22 7L12 12" stroke="#ffffff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.4"/>
+                    </svg>
+                    <span>DIGITAL PORTFOLIO</span>
+                </div>
+            </a>
+            <nav>
+                <a href="index.html" class="nav-link">Giới thiệu</a>
+                <a href="projects.html" class="nav-link active">Dự án</a>
+                <a href="summary.html" class="nav-link">Tổng kết</a>
+                <button id="theme-toggle" aria-label="Toggle Theme" class="theme-btn">
+                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.22" x2="5.64" y2="17.78"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="roadmap-section" class="section-padding" style="margin-top: 40px;">
+            <div style="text-align: center; margin-bottom: 64px;">
+                <span class="badge">LEARNING ROADMAP</span>
+                <h2 class="section-title">Sơ Đồ Lộ Trình Công Nghệ</h2>
+                <p style="color: var(--text-secondary); max-width: 650px; margin: -24px auto 0 auto; font-size: 15px;">
+                    Hành trình tích lũy tư duy và phát triển năng lực số cốt lõi, được hệ thống hóa theo dạng trục tuyến tính (Timeline) chuẩn kiến trúc kỹ thuật.
+                </p>
+            </div>
+
+            <div class="roadmap-timeline">
+                
+                <div class="roadmap-item left">
+                    <div class="roadmap-dot"><span>01</span></div>
+                    <div class="roadmap-content">
+                        <div class="roadmap-meta">STAGE 01 • INFRASTRUCTURE</div>
+                        <h3>Thao tác cơ bản với tệp tin và thư mục</h3>
+                        <p>Thiết lập và chuẩn hóa cấu trúc cây thư mục lưu trữ logic, áp dụng quy trình đặt tên tệp khoa học nhằm tối ưu hóa tốc độ tìm kiếm và quản trị tài nguyên dữ liệu cá nhân.</p>
+                        <div class="tech-tags">
+                            <span class="tag tag-core">File System</span>
+                            <span class="tag tag-tech">Data Structure</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="https://drive.google.com/file/d/1aVfUYPcx5c-xz7PE8EdkG0VSZ1LuVo4k/view?usp=drive_link" target="_blank" class="btn-action btn-main">
+                                <span>Xem Sản Phẩm</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                            </a>
+                            <a href="https://drive.google.com/file/d/1aVfUYPcx5c-xz7PE8EdkG0VSZ1LuVo4k/view?usp=drive_link" target="_blank" class="btn-action btn-sub" title="Thư mục tài nguyên">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="roadmap-item right">
+                    <div class="roadmap-dot"><span>02</span></div>
+                    <div class="roadmap-content">
+                        <div class="roadmap-meta">STAGE 02 • RESEARCH</div>
+                        <h3>Tìm kiếm và đánh giá thông tin học thuật</h3>
+                        <p>Khai thác chuyên sâu các cú pháp tìm kiếm nâng cao (Search Operators), kết hợp bộ tiêu chí chuẩn để sàng lọc, thẩm định độ tin cậy và trích dẫn các nguồn tài liệu nghiên cứu chất lượng cao.</p>
+                        <div class="tech-tags">
+                            <span class="tag tag-core">Osint</span>
+                            <span class="tag tag-tech">Advanced Search</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="https://drive.google.com/file/d/1hi_vYSYkXhgYSpiwt17ue_ychEJ6DgX2/view?usp=drive_link" target="_blank" class="btn-action btn-main">
+                                <span>Xem Sản Phẩm</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                            </a>
+                            <a href="https://drive.google.com/file/d/1hi_vYSYkXhgYSpiwt17ue_ychEJ6DgX2/view?usp=drive_link" target="_blank" class="btn-action btn-sub" title="Thư mục tài nguyên">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="roadmap-item left">
+                    <div class="roadmap-dot"><span>03</span></div>
+                    <div class="roadmap-content">
+                        <div class="roadmap-meta">STAGE 03 • AI INTERACTION</div>
+                        <h3>Viết Prompt hiệu quả cho các tác vụ học tập</h3>
+                        <p>Nghiên cứu và thực hành kỹ thuật kỹ nghệ gợi ý (Prompt Engineering), xây dựng cấu trúc câu lệnh tối ưu giúp định hình câu trả lời từ AI đạt độ chính xác cao và phục vụ trúng mục đích.</p>
+                        <div class="tech-tags">
+                            <span class="tag tag-core">Prompt Eng</span>
+                            <span class="tag tag-tech">AI Agent</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="https://drive.google.com/file/d/1gSj99TPgpSucy0HmLR1APZ8VMuMCizqF/view?usp=drive_link" target="_blank" class="btn-action btn-main">
+                                <span>Xem Sản Phẩm</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                            </a>
+                            <a href="https://drive.google.com/file/d/1gSj99TPgpSucy0HmLR1APZ8VMuMCizqF/view?usp=drive_link" target="_blank" class="btn-action btn-sub" title="Thư mục tài nguyên">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="roadmap-item right">
+                    <div class="roadmap-dot"><span>04</span></div>
+                    <div class="roadmap-content">
+                        <div class="roadmap-meta">STAGE 04 • COLLABORATION</div>
+                        <h3>Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm</h3>
+                        <p>Triển khai mô hình làm việc đám mây thời gian thực, tối ưu hóa quy trình phân mảnh nhiệm vụ, đồng bộ tiến độ và quản lý tài liệu nhóm một cách tập trung, bảo mật.</p>
+                        <div class="tech-tags">
+                            <span class="tag tag-core">Cloud Computing</span>
+                            <span class="tag tag-tech">DevOps Tools</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="https://drive.google.com/file/d/1KFIvZhaI58dAudZXH_INgBDFZrqnMVGC/view?usp=drive_link" target="_blank" class="btn-action btn-main">
+                                <span>Xem Sản Phẩm</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                            </a>
+                            <a href="https://drive.google.com/file/d/1KFIvZhaI58dAudZXH_INgBDFZrqnMVGC/view?usp=drive_link" target="_blank" class="btn-action btn-sub" title="Thư mục tài nguyên">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="roadmap-item left">
+                    <div class="roadmap-dot"><span>05</span></div>
+                    <div class="roadmap-content">
+                        <div class="roadmap-meta">STAGE 05 • PRODUCTION</div>
+                        <h3>Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung</h3>
+                        <p>Ứng dụng linh hoạt các mô hình AI sinh nội dung (vavan bản, hình ảnh, đa phương tiện) để hiện thực hóa ý tưởng truyền thông trực quan, gia tăng hiệu suất thiết kế sản phẩm số.</p>
+                        <div class="tech-tags">
+                            <span class="tag tag-core">Generative AI</span>
+                            <span class="tag tag-tech">Digital Asset</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="https://drive.google.com/file/d/189B8w6d424aCmj7tl95ZkK8kEvnU8ouX/view?usp=drive_link" target="_blank" class="btn-action btn-main">
+                                <span>Xem Sản Phẩm</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                            </a>
+                            <a href="https://drive.google.com/file/d/189B8w6d424aCmj7tl95ZkK8kEvnU8ouX/view?usp=drive_link" target="_blank" class="btn-action btn-sub" title="Thư mục tài nguyên">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="roadmap-item right">
+                    <div class="roadmap-dot"><span>06</span></div>
+                    <div class="roadmap-content">
+                        <div class="roadmap-meta">STAGE 06 • GOVERNANCE</div>
+                        <h3>Sử dụng AI có trách nhiệm trong học tập và nghiên cứu</h3>
+                        <p>Xây dựng bộ quy tắc cá nhân về ranh giới ứng dụng công nghệ, kiểm soát lỗi "ảo tưởng" của AI và tuân thủ nghiêm ngặt các nguyên tắc liêm chính học thuật, đạo đức dữ liệu.</p>
+                        <div class="tech-tags">
+                            <span class="tag tag-core">Cyber Ethics</span>
+                            <span class="tag tag-tech">AI Governance</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="https://drive.google.com/file/d/1eCj1CoCcv8921WKrvj3XQKBZ3UmjhG93/view?usp=drive_link" target="_blank" class="btn-action btn-main">
+                                <span>Xem Sản Phẩm</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                            </a>
+                            <a href="https://drive.google.com/file/d/1eCj1CoCcv8921WKrvj3XQKBZ3UmjhG93/view?usp=drive_link" target="_blank" class="btn-action btn-sub" title="Thư mục tài nguyên">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; Digital Portfolio | TamNguyen's Portfolio</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+    window.onscroll = function() { myFunction() };
+    function myFunction() {
+        var winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+        var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        var scrolled = (winScroll / height) * 100;
+        document.getElementById("myBar").style.width = scrolled + "%";
+    }
+    </script>
+</body>
+</html>
